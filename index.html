@@ -46,7 +46,7 @@
 <div class="top-engagement" aria-label="إحصائيات الموقع المختصرة">
   <button id="top-like-button" type="button" aria-pressed="false" title="أعجبني">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.7c0 5.1-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span id="top-like-count">0</span>
+    <span>فيسبوك</span>
   </button>
   <span title="عدد المشاهدات" style="display:inline-flex;align-items:center;gap:5px">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:15px;height:15px"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -408,57 +408,77 @@ const topBtn=document.getElementById('top');window.addEventListener('scroll',()=
   <div class="engagement-inner">
     <button id="like-button" type="button" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.7c0 5.1-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span id="like-label">أعجبني</span>
-      <span id="like-count">0</span>
+      <span id="like-label">أعجبني على فيسبوك</span>
     </button>
     <div class="engagement-item">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
       <span>عدد المشاهدات:</span><span id="view-count">0</span>
     </div>
-    <p class="engagement-note">عدادات تفاعلية على هذا المتصفح.</p>
+    <p class="engagement-note">اضغط للإعجاب بصفحتي على فيسبوك. لا يمكن عرض عدد إعجابات فيسبوك مباشرة دون ربط تقني وصلاحيات من Meta.</p>
   </div>
 </section>
+<!-- Firebase compat SDK: Firestore counter shared across visitors -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 (function(){
-  const likeKey='benhammo_site_likes_v1';
-  const likedKey='benhammo_site_liked_v1';
-  const viewKey='benhammo_site_views_v1';
-  const likeCountEl=document.getElementById('like-count');
-  const likeButton=document.getElementById('like-button');
-  const viewCountEl=document.getElementById('view-count');
-  const topLikeButton=document.getElementById('top-like-button');
-  const topLikeCount=document.getElementById('top-like-count');
-  const topViewCount=document.getElementById('top-view-count');
-  if(!likeCountEl || !likeButton || !viewCountEl) return;
+  // زر الإعجاب يفتح صفحة فيسبوك التي زوّدنا بها صاحب الموقع.
+  const facebookUrl = 'https://www.facebook.com/share/1CxJhWeBi9/';
+  const likeButton = document.getElementById('like-button');
+  const topLikeButton = document.getElementById('top-like-button');
+  function openFacebook(){ window.open(facebookUrl, '_blank', 'noopener,noreferrer'); }
+  if(likeButton) likeButton.addEventListener('click', openFacebook);
+  if(topLikeButton) topLikeButton.addEventListener('click', openFacebook);
 
-  let likes=Number(localStorage.getItem(likeKey)||0);
-  let liked=localStorage.getItem(likedKey)==='true';
-  // Count one visit per browser tab session.
-  if(!sessionStorage.getItem('benhammo_view_counted_v1')){
-    let views=Number(localStorage.getItem(viewKey)||0)+1;
-    localStorage.setItem(viewKey,String(views));
-    sessionStorage.setItem('benhammo_view_counted_v1','true');
+  const viewCount = document.getElementById('view-count');
+  const topViewCount = document.getElementById('top-view-count');
+  const note = document.querySelector('.engagement-note');
+  const firebaseConfig = {
+    apiKey: "AIzaSyDZlVjyLcI1tjPftSAVHv0BkQTrb2p-h8I",
+    authDomain: "benhammou-ac3db.firebaseapp.com",
+    projectId: "benhammou-ac3db",
+    storageBucket: "benhammou-ac3db.firebasestorage.app",
+    messagingSenderId: "446986629027",
+    appId: "1:446986629027:web:7f868618cd9d9ca4bb3416",
+    measurementId: "G-GJKWLFXK3W"
+  };
+
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    // حسب لقطة قاعدة البيانات، اسم المستند الظاهر هو Main بحرف M كبير.
+    const counterRef = db.collection('siteStats').doc('Main');
+
+    // تحديث العرض فوراً عند تغيّر العدد من أي جهاز.
+    counterRef.onSnapshot(function(doc){
+      if (!doc.exists) {
+        if(note) note.textContent = 'تعذّر العثور على مستند العداد siteStats/Main.';
+        return;
+      }
+      const total = Number(doc.data().views || 0).toLocaleString('ar-DZ');
+      if(viewCount) viewCount.textContent = total;
+      if(topViewCount) topViewCount.textContent = total;
+      if(note) note.textContent = 'عداد مشاهدات موحّد لجميع زوار الموقع.';
+    }, function(error){
+      console.error('Firestore read error:', error);
+      if(note) note.textContent = 'تعذّر تحميل عدد المشاهدات. تحقق من قواعد Firestore واتصال الإنترنت.';
+    });
+
+    // زيارة واحدة لكل جلسة تبويب؛ لا نزيد العدد عند تحديث الصفحة في الجلسة نفسها.
+    let alreadyCounted = false;
+    try { alreadyCounted = sessionStorage.getItem('benhammo_view_counted_v1') === 'true'; } catch(e) {}
+    if (!alreadyCounted) {
+      counterRef.update({ views: firebase.firestore.FieldValue.increment(1) })
+        .then(function(){ try { sessionStorage.setItem('benhammo_view_counted_v1', 'true'); } catch(e) {} })
+        .catch(function(error){
+          console.error('Firestore increment error:', error);
+          if(note) note.textContent = 'لم تُسجّل الزيارة بعد. راجع قواعد أمان Firestore كما في التعليمات.';
+        });
+    }
+  } catch(error) {
+    console.error('Firebase initialization error:', error);
+    if(note) note.textContent = 'تعذّر الاتصال بخدمة عداد المشاهدات.';
   }
-  function render(){
-    likeCountEl.textContent=likes.toLocaleString('ar-DZ');
-    viewCountEl.textContent=Number(localStorage.getItem(viewKey)||0).toLocaleString('ar-DZ');
-    if(topLikeCount) topLikeCount.textContent=likes.toLocaleString('ar-DZ');
-    if(topViewCount) topViewCount.textContent=Number(localStorage.getItem(viewKey)||0).toLocaleString('ar-DZ');
-    if(topLikeButton){topLikeButton.classList.toggle('liked',liked);topLikeButton.setAttribute('aria-pressed',String(liked));}
-    likeButton.classList.toggle('liked',liked);
-    likeButton.setAttribute('aria-pressed',String(liked));
-    document.getElementById('like-label').textContent=liked?'أعجبني بالفعل':'أعجبني';
-  }
-  function toggleLike(){
-    liked=!liked;
-    likes=Math.max(0,likes+(liked?1:-1));
-    localStorage.setItem(likeKey,String(likes));
-    localStorage.setItem(likedKey,String(liked));
-    render();
-  }
-  likeButton.addEventListener('click',toggleLike);
-  if(topLikeButton) topLikeButton.addEventListener('click',toggleLike);
-  render();
 })();
 </script>
 
