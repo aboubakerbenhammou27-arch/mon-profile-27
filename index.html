@@ -494,4 +494,60 @@ const topBtn=document.getElementById('top');window.addEventListener('scroll',()=
 })();
 
 </script>
+
+<!-- إضافات بن حمو: المظهر، اللغات، الأعمال، المساعد، الطلبات ولوحة الإحصاءات -->
+<style>
+.extra-toolbar{position:fixed;left:16px;bottom:76px;z-index:40;display:flex;gap:8px;flex-wrap:wrap}
+.extra-toolbar button,.extra-btn{border:1px solid var(--line);background:#12315a;color:#fff;border-radius:12px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 5px 18px #0003}
+body.light-mode{--bg:#f3f7fc;--panel:#fff;--text:#14243b;--muted:#52657e;--line:rgba(35,75,120,.18);background:linear-gradient(145deg,#f4f8ff,#eaf2fc);color:#14243b}
+body.light-mode .nav{background:rgba(255,255,255,.92)}body.light-mode .links{color:#425873}body.light-mode .card,body.light-mode .tool-card,body.light-mode .download-card,body.light-mode .about,body.light-mode .contactbox{background:#fff;color:#14243b}body.light-mode .tool-input,body.light-mode .tool-area{background:#f7faff;color:#14243b}
+.extra-modal{display:none;position:fixed;inset:0;z-index:100;background:#020817b8;padding:18px;overflow:auto}.extra-modal.open{display:grid;place-items:center}.extra-panel{width:min(720px,100%);max-height:90vh;overflow:auto;background:#0b2145;color:#f4f8ff;border:1px solid #55c8ff55;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0008}.extra-panel h2{margin-top:0}.extra-panel input,.extra-panel textarea,.extra-panel select{width:100%;padding:11px;margin:6px 0 12px;border-radius:10px;border:1px solid #55749a;background:#071a36;color:#fff;font:inherit}.extra-panel textarea{min-height:100px}.extra-close{float:left;background:#243e62;color:#fff;border:0;border-radius:9px;padding:7px 12px;font-size:18px}.extra-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.extra-stat{padding:16px;border:1px solid #55749a;border-radius:14px;background:#102e58}.extra-stat strong{display:block;font-size:1.6rem;color:#70d1ff}.chat-fab{position:fixed;right:16px;bottom:18px;z-index:45;border:0;border-radius:50%;width:58px;height:58px;background:#0877ee;color:white;font-size:25px;box-shadow:0 8px 25px #0006;cursor:pointer}
+@media(max-width:560px){.extra-toolbar{left:8px;bottom:82px}.extra-toolbar button{padding:7px 9px;font-size:12px}.extra-grid{grid-template-columns:1fr}}
+</style>
+<div class="extra-toolbar" aria-label="أدوات إضافية">
+ <button type="button" id="theme-toggle">☀️ الوضع الفاتح</button>
+ <button type="button" id="language-toggle">FR / EN</button>
+ <button type="button" id="admin-open">📊 لوحة الإحصاءات</button>
+</div>
+<button class="chat-fab" id="assistant-open" aria-label="المساعد">💬</button>
+<section id="portfolio-extra" class="container" style="padding-top:28px;padding-bottom:25px">
+ <div class="section-title"><small>مساحة عرض</small><h2>نماذج الخدمات والأعمال</h2><p>يمكنك إضافة روابط وصور مشاريعك المنجزة هنا لاحقاً.</p></div>
+ <div class="cards">
+  <article class="card"><div class="ico">🌐</div><h3>مواقع تعريفية</h3><p>مواقع لعرض نشاطك وخدماتك والتعريف بمشروعك.</p></article>
+  <article class="card"><div class="ico">🛒</div><h3>واجهات متاجر</h3><p>واجهات عرض منتجات قابلة للتطوير وربطها بخدمات الدفع.</p></article>
+  <article class="card"><div class="ico">⚙️</div><h3>أدوات ويب</h3><p>أدوات تفاعلية مخصصة لتسهيل مهام المستخدمين.</p></article>
+ </div>
+</section>
+<div class="extra-modal" id="assistant-modal" role="dialog" aria-modal="true" aria-label="المساعد الذكي"><div class="extra-panel"><button class="extra-close" data-close="assistant-modal">×</button><h2>المساعد الذكي</h2><p>مرحباً! اختر سؤالاً لمعرفة معلومات عن الموقع.</p><select id="assistant-question"><option value="about">من صاحب الموقع؟</option><option value="services">ما الخدمات المقدمة؟</option><option value="contact">كيف أتواصل؟</option><option value="order">كيف أطلب خدمة؟</option></select><div class="extra-stat" id="assistant-answer">أنا بن حمو أبوبكر، مصمم ومبرمج مهتم بتطوير الويب.</div><p style="color:#b8c5d9;font-size:.85rem">هذا مساعد إرشادي محلي، وليس خدمة ذكاء اصطناعي متصلة بالإنترنت.</p></div></div>
+<div class="extra-modal" id="order-modal" role="dialog" aria-modal="true" aria-label="طلب خدمة"><div class="extra-panel"><button class="extra-close" data-close="order-modal">×</button><h2>طلب خدمة أو مشروع</h2><form id="order-form"><label>الاسم</label><input id="order-name" required maxlength="80" placeholder="اسمك"><label>نوع الخدمة</label><select id="order-type"><option>تصميم موقع</option><option>برمجة موقع</option><option>تصميم متجاوب</option><option>أداة أو تطبيق ويب</option><option>خدمة أخرى</option></select><label>تفاصيل الطلب</label><textarea id="order-details" required maxlength="1500" placeholder="اكتب تفاصيل مشروعك"></textarea><button class="tool-button" type="submit">إرسال الطلب عبر واتساب</button></form><p style="color:#b8c5d9;font-size:.85rem">لن تُحفظ البيانات في قاعدة الموقع؛ ستُفتح رسالة واتساب لتراجعها وترسلها بنفسك.</p></div></div>
+<div class="extra-modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="لوحة إحصاءات الموقع"><div class="extra-panel"><button class="extra-close" data-close="admin-modal">×</button><h2>لوحة إحصاءات الموقع</h2><p>ملخص قراءة لعداد المشاهدات المشترك.</p><div class="extra-grid"><div class="extra-stat">إجمالي المشاهدات<strong id="admin-views">جارٍ التحميل…</strong></div><div class="extra-stat">حالة الاتصال<strong id="admin-status">قيد الفحص</strong></div></div><p style="color:#b8c5d9;font-size:.85rem">هذه لوحة إحصاءات للقراءة وليست لوحة إدارة خاصة محمية بتسجيل دخول. لا تعرض بيانات الزوار الشخصية ولا تسمح بتعديل قاعدة البيانات.</p></div></div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ // Theme preference
+ const themeBtn=$('theme-toggle');
+ try{if(localStorage.getItem('benhammou_theme')==='light')document.body.classList.add('light-mode')}catch(e){}
+ function themeLabel(){if(themeBtn)themeBtn.textContent=document.body.classList.contains('light-mode')?'🌙 الوضع الداكن':'☀️ الوضع الفاتح'}
+ themeLabel();themeBtn?.addEventListener('click',()=>{document.body.classList.toggle('light-mode');try{localStorage.setItem('benhammou_theme',document.body.classList.contains('light-mode')?'light':'dark')}catch(e){}themeLabel()});
+ // Compact language switch for key navigation and headings; original Arabic content remains available.
+ const langBtn=$('language-toggle');let lang='ar';const translations={fr:{'الرئيسية':'Accueil','من أنا':'À propos','الخدمات':'Services','برامجي':'Outils','مكتبة التحميل':'Téléchargements','المترجم الذكي':'Traducteur','المهارات':'Compétences','اتصل بي':'Contact'},en:{'الرئيسية':'Home','من أنا':'About','الخدمات':'Services','برامجي':'Tools','مكتبة التحميل':'Downloads','المترجم الذكي':'Translator','المهارات':'Skills','اتصل بي':'Contact'}};
+ langBtn?.addEventListener('click',()=>{lang=lang==='ar'?'fr':lang==='fr'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('.links a').forEach(a=>{const ar=a.dataset.ar||a.textContent.trim();if(!a.dataset.ar)a.dataset.ar=ar;a.textContent=lang==='ar'?ar:(translations[lang][ar]||ar)});langBtn.textContent=lang==='ar'?'FR / EN':lang==='fr'?'EN / AR':'AR / FR';});
+ // Assistant FAQ
+ $('assistant-open')?.addEventListener('click',()=>$('assistant-modal').classList.add('open'));
+ const answers={about:'أنا بن حمو أبوبكر، مصمم ومبرمج مهتم بتطوير الويب والحلول الرقمية.',services:'تشمل الخدمات تصميم مواقع الويب، برمجتها، وجعلها متجاوبة مع الهواتف والحواسيب.',contact:'يمكنك الاتصال بالرقم 0663267235 أو مراسلتي عبر واتساب من قسم التواصل.',order:'افتح نموذج طلب الخدمة من الزر أدناه، واكتب تفاصيل المشروع ثم أرسلها عبر واتساب.'};
+ $('assistant-question')?.addEventListener('change',e=>$('assistant-answer').textContent=answers[e.target.value]);
+ // Order form via WhatsApp; number is the contact number already published on this site.
+ $('order-form')?.addEventListener('submit',e=>{e.preventDefault();const msg='طلب خدمة جديد%0Aالاسم: '+encodeURIComponent($('order-name').value)+'%0Aالخدمة: '+encodeURIComponent($('order-type').value)+'%0Aالتفاصيل: '+encodeURIComponent($('order-details').value);window.open('https://wa.me/213663267235?text='+msg,'_blank','noopener,noreferrer')});
+ // Admin statistics modal and modal close handlers
+ $('admin-open')?.addEventListener('click',()=>$('admin-modal').classList.add('open'));
+ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$ (b.dataset.close).classList.remove('open')));
+ document.querySelectorAll('.extra-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+ // Hook into existing Firebase Firestore instance initialized by the site's counter script.
+ function updateAdmin(){const el=$('admin-views'),st=$('admin-status');if(!window.firebase||!firebase.apps||!firebase.apps.length){if(el)el.textContent='غير متاح';if(st)st.textContent='غير متصل';return}try{firebase.firestore().collection('siteStats').doc('Main').onSnapshot(d=>{if(d.exists){const n=Number(d.data().views||0);if(el)el.textContent=n.toLocaleString('ar-DZ');if(st)st.textContent='متصل'}else{if(el)el.textContent='غير موجود';if(st)st.textContent='تحقق من المستند'}},()=>{if(el)el.textContent='—';if(st)st.textContent='تحقق من قواعد Firestore'})}catch(e){if(st)st.textContent='غير متاح'}}
+ setTimeout(updateAdmin,1200);
+ // Add a convenient request button in the contact section.
+ const contact=document.getElementById('contact');if(contact){const b=document.createElement('button');b.className='btn primary';b.type='button';b.textContent='📝 اطلب خدمة';b.addEventListener('click',()=>$('order-modal').classList.add('open'));const target=contact.querySelector('.contact-actions')||contact.querySelector('.contactbox');target?.appendChild(b)}
+})();
+</script>
+
 </body></html>
