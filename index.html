@@ -513,7 +513,7 @@ body.light-mode .nav{background:rgba(255,255,255,.92)}body.light-mode .links{col
 <div class="extra-toolbar" aria-label="أدوات إضافية">
  <button type="button" id="theme-toggle">☀️ الوضع الفاتح</button>
  <button type="button" id="language-toggle">FR / EN</button>
- <button type="button" id="admin-open">📊 لوحة الإحصاءات</button>
+ <button type="button" id="admin-open">📊 لوحة الإدارة والطلبات</button>
 </div>
 <button class="chat-fab" id="assistant-open" aria-label="المساعد">💬</button>
 <section id="portfolio-extra" class="container" style="padding-top:28px;padding-bottom:25px">
@@ -525,11 +525,16 @@ body.light-mode .nav{background:rgba(255,255,255,.92)}body.light-mode .links{col
  </div>
 </section>
 <div class="extra-modal" id="assistant-modal" role="dialog" aria-modal="true" aria-label="المساعد الذكي"><div class="extra-panel"><button class="extra-close" data-close="assistant-modal">×</button><h2>المساعد الذكي</h2><p>مرحباً! اختر سؤالاً لمعرفة معلومات عن الموقع.</p><select id="assistant-question"><option value="about">من صاحب الموقع؟</option><option value="services">ما الخدمات المقدمة؟</option><option value="contact">كيف أتواصل؟</option><option value="order">كيف أطلب خدمة؟</option></select><div class="extra-stat" id="assistant-answer">أنا بن حمو أبوبكر، مصمم ومبرمج مهتم بتطوير الويب.</div><p style="color:#b8c5d9;font-size:.85rem">هذا مساعد إرشادي محلي، وليس خدمة ذكاء اصطناعي متصلة بالإنترنت.</p></div></div>
-<div class="extra-modal" id="order-modal" role="dialog" aria-modal="true" aria-label="طلب خدمة"><div class="extra-panel"><button class="extra-close" data-close="order-modal">×</button><h2>طلب خدمة أو مشروع</h2><form id="order-form"><label>الاسم</label><input id="order-name" required maxlength="80" placeholder="اسمك"><label>نوع الخدمة</label><select id="order-type"><option>تصميم موقع</option><option>برمجة موقع</option><option>تصميم متجاوب</option><option>أداة أو تطبيق ويب</option><option>خدمة أخرى</option></select><label>تفاصيل الطلب</label><textarea id="order-details" required maxlength="1500" placeholder="اكتب تفاصيل مشروعك"></textarea><button class="tool-button" type="submit">إرسال الطلب عبر واتساب</button></form><p style="color:#b8c5d9;font-size:.85rem">لن تُحفظ البيانات في قاعدة الموقع؛ ستُفتح رسالة واتساب لتراجعها وترسلها بنفسك.</p></div></div>
-<div class="extra-modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="لوحة إحصاءات الموقع"><div class="extra-panel"><button class="extra-close" data-close="admin-modal">×</button><h2>لوحة إحصاءات الموقع</h2><p>ملخص قراءة لعداد المشاهدات المشترك.</p><div class="extra-grid"><div class="extra-stat">إجمالي المشاهدات<strong id="admin-views">جارٍ التحميل…</strong></div><div class="extra-stat">حالة الاتصال<strong id="admin-status">قيد الفحص</strong></div></div><p style="color:#b8c5d9;font-size:.85rem">هذه لوحة إحصاءات للقراءة وليست لوحة إدارة خاصة محمية بتسجيل دخول. لا تعرض بيانات الزوار الشخصية ولا تسمح بتعديل قاعدة البيانات.</p></div></div>
+<div class="extra-modal" id="order-modal" role="dialog" aria-modal="true" aria-label="طلب خدمة"><div class="extra-panel"><button class="extra-close" data-close="order-modal">×</button><h2>طلب خدمة أو مشروع</h2><form id="order-form"><label>الاسم</label><input id="order-name" required maxlength="80" placeholder="اسمك"><label>رقم هاتفك</label><input id="order-phone" type="tel" required maxlength="30" placeholder="رقم الهاتف"><label>نوع الخدمة</label><select id="order-type"><option>تصميم موقع</option><option>برمجة موقع</option><option>تصميم متجاوب</option><option>أداة أو تطبيق ويب</option><option>خدمة أخرى</option></select><label>تفاصيل الطلب</label><textarea id="order-details" required maxlength="1500" placeholder="اكتب تفاصيل مشروعك"></textarea><button class="tool-button" id="order-submit" type="submit">إرسال الطلب إلى الموقع وواتساب</button><p id="order-feedback" role="status" style="color:#b8c5d9;font-size:.9rem"></p></form><p style="color:#b8c5d9;font-size:.85rem">سيُحفظ الطلب في سجل الموقع، وستُفتح رسالة واتساب لتراجعها وترسلها بنفسك.</p></div></div>
+<div class="extra-modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="لوحة إدارة الموقع"><div class="extra-panel"><button class="extra-close" data-close="admin-modal">×</button><h2>لوحة إدارة الموقع</h2><p>سجّل الدخول بحساب الإدارة الذي أنشأته في Supabase لعرض طلبات الزبائن.</p><div class="extra-grid"><div class="extra-stat">إجمالي المشاهدات<strong id="admin-views">جارٍ التحميل…</strong></div><div class="extra-stat">حالة الاتصال<strong id="admin-status">قيد الفحص</strong></div></div><section id="requests-login"><label for="admin-email">البريد الإلكتروني</label><input id="admin-email" type="email" autocomplete="username" placeholder="بريد حساب الإدارة"><label for="admin-password">كلمة المرور</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="كلمة مرور حساب الإدارة"><button class="tool-button" id="admin-login" type="button">دخول إلى سجل الطلبات</button><p id="admin-login-feedback" role="status"></p></section><section id="requests-area" hidden><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><strong>سجل الخدمات المطلوبة</strong><button class="tool-button" id="requests-refresh" type="button">تحديث السجل</button><button class="tool-button" id="admin-logout" type="button">تسجيل الخروج</button></div><div id="requests-list" aria-live="polite">سجّل الدخول لعرض الطلبات.</div></section><p style="color:#b8c5d9;font-size:.85rem">الزوار يستطيعون إرسال الطلب فقط. قراءة الطلبات وتعديل حالتها وحذفها متاحة لحساب الإدارة المصرّح به في قاعدة البيانات.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
  const $=id=>document.getElementById(id);
+ const SUPABASE_URL='https://anndootdwhxikoyywffr.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_eqeAX5CV2jD72G7FDNCVPw_25J7Prnc';
+ const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
  // Theme preference
  const themeBtn=$('theme-toggle');
  try{if(localStorage.getItem('benhammou_theme')==='light')document.body.classList.add('light-mode')}catch(e){}
@@ -540,10 +545,60 @@ body.light-mode .nav{background:rgba(255,255,255,.92)}body.light-mode .links{col
  langBtn?.addEventListener('click',()=>{lang=lang==='ar'?'fr':lang==='fr'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('.links a').forEach(a=>{const ar=a.dataset.ar||a.textContent.trim();if(!a.dataset.ar)a.dataset.ar=ar;a.textContent=lang==='ar'?ar:(translations[lang][ar]||ar)});langBtn.textContent=lang==='ar'?'FR / EN':lang==='fr'?'EN / AR':'AR / FR';});
  // Assistant FAQ
  $('assistant-open')?.addEventListener('click',()=>$('assistant-modal').classList.add('open'));
- const answers={about:'أنا بن حمو أبوبكر، مصمم ومبرمج مهتم بتطوير الويب والحلول الرقمية.',services:'تشمل الخدمات تصميم مواقع الويب، برمجتها، وجعلها متجاوبة مع الهواتف والحواسيب.',contact:'يمكنك الاتصال بالرقم 0663267235 أو مراسلتي عبر واتساب من قسم التواصل.',order:'افتح نموذج طلب الخدمة من الزر أدناه، واكتب تفاصيل المشروع ثم أرسلها عبر واتساب.'};
+ const answers={about:'أنا بن حمو أبوبكر، مصمم ومبرمج مهتم بتطوير الويب والحلول الرقمية.',services:'تشمل الخدمات تصميم مواقع الويب، برمجتها، وجعلها متجاوبة مع الهواتف والحواسيب.',contact:'يمكنك الاتصال بالرقم 0663267235 أو مراسلتي عبر واتساب من قسم التواصل.',order:'افتح نموذج طلب الخدمة واكتب بياناتك. سيُحفظ الطلب في سجل الموقع وتُفتح رسالة واتساب لإرسال نسخة إليّ.'};
  $('assistant-question')?.addEventListener('change',e=>$('assistant-answer').textContent=answers[e.target.value]);
- // Order form via WhatsApp; number is the contact number already published on this site.
- $('order-form')?.addEventListener('submit',e=>{e.preventDefault();const msg='طلب خدمة جديد%0Aالاسم: '+encodeURIComponent($('order-name').value)+'%0Aالخدمة: '+encodeURIComponent($('order-type').value)+'%0Aالتفاصيل: '+encodeURIComponent($('order-details').value);window.open('https://wa.me/213663267235?text='+msg,'_blank','noopener,noreferrer')});
+ // Save every visitor request in Supabase, then open a prefilled WhatsApp message.
+ $('order-form')?.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const name=$('order-name').value.trim(), phone=$('order-phone').value.trim();
+   const service=$('order-type').value, details=$('order-details').value.trim();
+   const feedback=$('order-feedback'), submit=$('order-submit');
+   if(!sb){feedback.textContent='تعذر تحميل خدمة قاعدة البيانات. أعد تحميل الصفحة وحاول مجدداً.';return}
+   submit.disabled=true; feedback.textContent='جارٍ حفظ الطلب في سجل الموقع…';
+   const msg='طلب خدمة جديد\nالاسم: '+name+'\nهاتف الزبون: '+phone+'\nالخدمة: '+service+'\nالتفاصيل: '+details;
+   const wa='https://wa.me/213663267235?text='+encodeURIComponent(msg);
+   const waTab=window.open('about:blank','_blank');
+   try{
+     const {error}=await sb.from('service_requests').insert({name,phone,service,details});
+     if(error) throw error;
+     feedback.textContent='تم حفظ طلبك في الموقع. سيتم فتح واتساب لإرسال نسخة من الطلب.';
+     if(waTab){waTab.location.href=wa;}else{const link=document.createElement('a');link.href=wa;link.target='_blank';link.rel='noopener noreferrer';link.textContent='افتح واتساب لإرسال الطلب';feedback.appendChild(link);}
+     $('order-form').reset();
+   }catch(err){
+     console.error('Service request error:',err);
+     feedback.textContent='لم نتمكن من حفظ الطلب في الموقع. يرجى المحاولة لاحقاً أو التواصل عبر واتساب مباشرة.';
+     if(waTab){waTab.location.href=wa;}else{const link=document.createElement('a');link.href=wa;link.target='_blank';link.rel='noopener noreferrer';link.textContent='افتح واتساب لإرسال الطلب';feedback.appendChild(link);}
+   }finally{submit.disabled=false}
+ });
+ // Private admin access and request management. Supabase RLS is the security boundary.
+ let adminSession=null;
+ async function loadRequests(){
+   const list=$('requests-list'); list.textContent='جارٍ تحميل الطلبات…';
+   const {data,error}=await sb.from('service_requests').select('id,name,phone,service,details,status,created_at').order('created_at',{ascending:false});
+   if(error){list.textContent='تعذر تحميل الطلبات: '+error.message;return}
+   if(!data.length){list.textContent='لا توجد طلبات حتى الآن.';return}
+   list.innerHTML='';
+   data.forEach(r=>{
+     const card=document.createElement('article'); card.className='extra-stat'; card.style.marginTop='12px';
+     const heading=document.createElement('strong'); heading.textContent=r.name+' — '+r.service;
+     const info=document.createElement('p'); info.textContent='الهاتف: '+r.phone+' | الحالة: '+r.status+' | '+new Date(r.created_at).toLocaleString('ar-DZ');
+     const details=document.createElement('p'); details.textContent=r.details||'لا توجد تفاصيل إضافية';
+     const status=document.createElement('select'); ['جديد','قيد التنفيذ','مكتمل'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;status.appendChild(o)}); status.value=r.status;
+     status.addEventListener('change',async()=>{const {error}=await sb.from('service_requests').update({status:status.value}).eq('id',r.id);if(error){alert('تعذر تحديث الحالة: '+error.message);status.value=r.status}else{r.status=status.value}});
+     const del=document.createElement('button'); del.className='tool-button';del.type='button';del.textContent='حذف الطلب';
+     del.addEventListener('click',async()=>{if(!confirm('هل تريد حذف هذا الطلب؟'))return;const {error}=await sb.from('service_requests').delete().eq('id',r.id);if(error){alert('تعذر حذف الطلب: '+error.message)}else{card.remove();if(!list.children.length)list.textContent='لا توجد طلبات.'}});
+     card.append(heading,info,details,status,del);list.appendChild(card);
+   });
+ }
+ $('admin-login')?.addEventListener('click',async()=>{
+   const feedback=$('admin-login-feedback');feedback.textContent='جارٍ تسجيل الدخول…';
+   if(!sb){feedback.textContent='خدمة قاعدة البيانات غير متاحة.';return}
+   const {data,error}=await sb.auth.signInWithPassword({email:$('admin-email').value.trim(),password:$('admin-password').value});
+   if(error){feedback.textContent='تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.';return}
+   adminSession=data.session;$('requests-login').hidden=true;$('requests-area').hidden=false;feedback.textContent='';await loadRequests();
+ });
+ $('requests-refresh')?.addEventListener('click',loadRequests);
+ $('admin-logout')?.addEventListener('click',async()=>{await sb.auth.signOut();adminSession=null;$('requests-area').hidden=true;$('requests-login').hidden=false;$('admin-password').value='';$('admin-login-feedback').textContent='تم تسجيل الخروج.'});
  // Admin statistics modal and modal close handlers
  $('admin-open')?.addEventListener('click',()=>$('admin-modal').classList.add('open'));
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$ (b.dataset.close).classList.remove('open')));
@@ -556,4 +611,10 @@ body.light-mode .nav{background:rgba(255,255,255,.92)}body.light-mode .links{col
 })();
 </script>
 
+<style>
+#requests-login input,#requests-area select{width:100%;margin:7px 0 12px;padding:12px;border-radius:10px;border:1px solid #55749a;background:#071a36;color:#fff;font:inherit;box-sizing:border-box}
+#requests-area article p{line-height:1.7;overflow-wrap:anywhere}
+#requests-area .tool-button,#requests-login .tool-button{margin:8px 6px 8px 0}
+#order-submit:disabled{opacity:.65;cursor:wait}
+</style>
 </body></html>
